@@ -1,8 +1,10 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY_SESSION = 'psas_studio_active_session_v2';
-  const STORAGE_KEY_HISTORY = 'psas_studio_history_v2';
+  const CFG = window.PSAS_CONFIG || {};
+  const NS = CFG.storageNamespace ? `_${CFG.storageNamespace}` : '';
+  const STORAGE_KEY_SESSION = `psas_studio_active_session_v2${NS}`;
+  const STORAGE_KEY_HISTORY = `psas_studio_history_v2${NS}`;
   const STORAGE_KEY_FONT = 'psas_studio_font_size_v2';
 
   const TYPE_LABELS = {
@@ -20,6 +22,7 @@
 
   const state = {
     activeDatasetId: 'pai',
+    lastDurationDatasetId: null,
     activeSubset: 'all',
     view: 'lobby',
     session: null,
@@ -96,7 +99,10 @@
 
   function getActiveDataset() {
     const datasets = getDatasets();
-    return datasets[state.activeDatasetId] || Object.values(datasets)[0];
+    if (datasets[state.activeDatasetId]) return datasets[state.activeDatasetId];
+    const fallback = Object.values(datasets)[0];
+    if (fallback) state.activeDatasetId = fallback.id;
+    return fallback;
   }
 
   function getFilteredPool() {
@@ -377,8 +383,14 @@
   // Lobby Rendering
   // =========================================================================
   function updateDatasetTabsUI() {
+    const datasets = getDatasets();
     document.querySelectorAll('.tab-btn[data-dataset]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.dataset === state.activeDatasetId);
+      const dsId = btn.dataset.dataset;
+      btn.classList.toggle('active', dsId === state.activeDatasetId);
+      const countEl = btn.querySelector('.tab-count');
+      if (countEl && datasets[dsId]) {
+        countEl.textContent = String(datasets[dsId].questions.length);
+      }
     });
   }
 
@@ -404,12 +416,13 @@
       }
     });
 
-    if (dataset.defaultMinutes) {
+    if (dataset.defaultMinutes && state.lastDurationDatasetId !== dataset.id) {
       const opt = Array.from(els.examDurationSelect.options).find(
         (o) => Number(o.value) === dataset.defaultMinutes
       );
       if (opt) els.examDurationSelect.value = String(dataset.defaultMinutes);
     }
+    state.lastDurationDatasetId = dataset.id;
 
     const counts = { pg: 0, pgk: 0, kategori: 0 };
     pool.forEach((q) => {
@@ -991,8 +1004,9 @@
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
+    const gradeTag = CFG.grade ? `kelas${CFG.grade}-` : '';
     a.href = url;
-    a.download = `hasil-${s.datasetId}-${Date.now()}.txt`;
+    a.download = `hasil-${gradeTag}${s.datasetId}-${Date.now()}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -1122,13 +1136,20 @@
       });
     });
 
-    els.brandHomeBtn.addEventListener('click', () => {
+    const goHome = () => {
       if (state.view === 'workspace' && state.session && !state.session.submitted) {
         saveActiveSession();
       }
       stopTimer();
       switchView('lobby');
       renderLobby();
+    };
+    els.brandHomeBtn.addEventListener('click', goHome);
+    els.brandHomeBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        goHome();
+      }
     });
 
     els.fontDecreaseBtn.addEventListener('click', () => applyFontSize(state.fontSize - 1));
@@ -1231,6 +1252,9 @@
     });
 
     els.confirmCancelBtn.addEventListener('click', () => els.confirmModal.classList.add('hidden'));
+    els.confirmModal.addEventListener('click', (e) => {
+      if (e.target === els.confirmModal) els.confirmModal.classList.add('hidden');
+    });
     els.confirmSubmitBtn.addEventListener('click', () => {
       els.confirmModal.classList.add('hidden');
       submitSession();
@@ -1273,6 +1297,9 @@
     const closeImport = () => els.importModal.classList.add('hidden');
     els.closeImportModalBtn.addEventListener('click', closeImport);
     els.cancelImportBtn.addEventListener('click', closeImport);
+    els.importModal.addEventListener('click', (e) => {
+      if (e.target === els.importModal) closeImport();
+    });
 
     els.importFileInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1319,6 +1346,20 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!els.confirmModal.classList.contains('hidden')) {
+          els.confirmModal.classList.add('hidden');
+          return;
+        }
+        if (!els.importModal.classList.contains('hidden')) {
+          closeImport();
+          return;
+        }
+        if (els.sidebarColumn.classList.contains('drawer-open')) {
+          closeDrawer();
+          return;
+        }
+      }
       if (state.view !== 'workspace' || !state.session) return;
       if (!els.confirmModal.classList.contains('hidden') || !els.importModal.classList.contains('hidden')) return;
       const tag = document.activeElement && document.activeElement.tagName;
@@ -1349,6 +1390,8 @@
         }
       }
     });
+
+    window.addEventListener('pagehide', saveActiveSession);
   }
 
   function init() {
