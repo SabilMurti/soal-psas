@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Soal PSAS Gasal 2026/2027 — PAI & Bahasa Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="Kembali ke halaman awal">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              <path d="M9 7h6"/>
+              <path d="M9 11h6"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">PSAS Studio</span>
+            <span class="brand-sub">Gasal 2026/2027 · Kelas XII</span>
+          </div>
+        </div>
+
+        <nav class="dataset-tabs" aria-label="Pilih mata pelajaran">
+          <button type="button" class="tab-btn active" data-dataset="pai">
+            PAI & Budi Pekerti <span class="tab-count">30</span>
+          </button>
+          <button type="button" class="tab-btn" data-dataset="bindo">
+            Bahasa Indonesia <span class="tab-count">20</span>
+          </button>
+          <button type="button" class="tab-btn" id="openImportModalBtn" title="Impor soal format TXT">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Impor TXT
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="timer-pill hidden" id="timerDisplay" aria-live="polite">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="timerText">60:00</span>
+          </div>
+
+          <div class="font-controls" role="group" aria-label="Ukuran teks">
+            <button type="button" class="icon-btn" id="fontDecreaseBtn" title="Perkecil ukuran teks">A-</button>
+            <button type="button" class="icon-btn" id="fontIncreaseBtn" title="Perbesar ukuran teks">A+</button>
+          </div>
+
+          <button type="button" class="icon-btn hidden" id="focusToggleBtn" title="Mode Fokus (Sembunyikan Sidebar)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="15" y1="3" x2="15" y2="21"/>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn mobile-only hidden" id="mobileDrawerBtn" title="Daftar Soal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- VIEW 1: Lobby / Configuration -->
+      <section id="lobbyView" class="view-section">
+        <div class="lobby-header">
+          <span class="eyebrow" id="lobbySubtitle">PSAS GASAL 2026/2027</span>
+          <h1 class="hero-title" id="lobbyTitle">PAI & Budi Pekerti — Kelas XII</h1>
+          <p class="hero-desc" id="lobbySourceNote"></p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card resume-card hidden" id="resumeCard">
+            <div class="resume-info">
+              <span class="badge badge-info">Progres Tersimpan</span>
+              <h2 class="card-title" id="resumeTitle">Sesi terakhir belum diselesaikan</h2>
+              <p class="card-muted" id="resumeMeta"></p>
+            </div>
+            <div class="resume-actions">
+              <button type="button" class="btn btn-primary" id="resumeSessionBtn">Lanjutkan Latihan</button>
+              <button type="button" class="btn btn-ghost" id="discardSessionBtn">Hapus Sesi</button>
+            </div>
+          </div>
+
+          <div class="card config-card">
+            <div class="card-head">
+              <h2 class="card-title">Konfigurasi Sesi</h2>
+              <span class="mono-meta" id="lobbyCountMeta">30 Butir Soal</span>
+            </div>
+
+            <div class="mode-selector">
+              <label class="mode-option">
+                <input type="radio" name="sessionMode" value="practice" checked>
+                <div class="mode-box">
+                  <div class="mode-top">
+                    <span class="mode-name">Mode Latihan</span>
+                    <span class="badge badge-green">Validasi Instan</span>
+                  </div>
+                  <p class="mode-desc">Cek jawaban langsung per soal beserta kunci dan pembahasan lengkap.</p>
+                </div>
+              </label>
+
+              <label class="mode-option">
+                <input type="radio" name="sessionMode" value="exam">
+                <div class="mode-box">
+                  <div class="mode-top">
+                    <span class="mode-name">Mode Ujian PSAS</span>
+                    <span class="badge badge-yellow">Timer & Skor Akhir</span>
+                  </div>
+                  <p class="mode-desc">Simulasi ujian sesungguhnya. Validasi penuh tampil setelah seluruh jawaban dikumpulkan.</p>
+                </div>
+              </label>
+            </div>
+
+            <div class="subset-row" id="subsetFilterRow" role="group" aria-label="Pilih tipe soal">
+              <span class="sub-label" style="margin:0;">Cakupan Soal:</span>
+              <button type="button" class="filter-chip active" data-subset="all">Semua</button>
+              <button type="button" class="filter-chip" data-subset="pg">Pilihan Ganda</button>
+              <button type="button" class="filter-chip" data-subset="pgk">PG Kompleks</button>
+              <button type="button" class="filter-chip" data-subset="kategori">Matriks / Kategori</button>
+            </div>
+
+            <div class="toggle-grid">
+              <label class="toggle-item">
+                <input type="checkbox" id="shuffleQuestionsToggle">
+                <span>Acak urutan soal</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="shuffleOptionsToggle">
+                <span>Acak opsi pilihan ganda</span>
+              </label>
+              <div class="duration-select-wrap" id="durationWrap">
+                <label for="examDurationSelect">Durasi Timer</label>
+                <select id="examDurationSelect" class="clean-select">
+                  <option value="0">Tanpa Batas</option>
+                  <option value="30">30 Menit</option>
+                  <option value="45">45 Menit</option>
+                  <option value="60" selected>60 Menit</option>
+                  <option value="90">90 Menit</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="start-row">
+              <button type="button" class="btn btn-primary btn-lg" id="startSessionBtn">
+                Mulai Sesi Sekarang
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="card info-card">
+            <h2 class="card-title">Komposisi & Petunjuk</h2>
+            <div class="composition-list" id="compositionList"></div>
+
+            <div class="divider"></div>
+
+            <h3 class="sub-label">Ketentuan Pengerjaan</h3>
+            <ul class="instruction-list" id="instructionList"></ul>
+
+            <div class="notice-box" id="keyNoteBox"></div>
+
+            <div class="history-box hidden" id="historyBox">
+              <div class="divider"></div>
+              <div class="card-head">
+                <h3 class="sub-label">Riwayat Skor Terakhir</h3>
+                <button type="button" class="text-btn" id="clearHistoryBtn">Bersihkan</button>
+              </div>
+              <div class="history-list" id="historyList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Active Workspace -->
+      <section id="workspaceView" class="view-section hidden">
+        <div class="workspace-layout" id="workspaceLayout">
+          <div class="question-column">
+            <div class="progress-strip card-flat">
+              <div class="progress-meta">
+                <span class="mono-meta" id="progressCounter">Soal 1 dari 30</span>
+                <span class="badge" id="modeBadge">Mode Latihan</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progressBarFill"></div>
+              </div>
+            </div>
+
+            <article class="card question-card" id="questionCard">
+              <div class="question-header">
+                <div class="question-tags">
+                  <span class="q-num-pill" id="qNumPill">No. 1</span>
+                  <span class="badge badge-neutral" id="qTypeBadge">Pilihan Ganda</span>
+                  <span class="badge badge-info hidden" id="qGenreBadge"></span>
+                  <span class="topic-text" id="qTopicText"></span>
+                </div>
+                <button type="button" class="flag-btn" id="flagQuestionBtn" title="Tandai ragu-ragu (F)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                    <line x1="4" y1="22" x2="4" y2="15"/>
+                  </svg>
+                  <span id="flagBtnLabel">Ragu-ragu</span>
+                </button>
+              </div>
+
+              <!-- Reading Passage -->
+              <div class="passage-box hidden" id="passageBox">
+                <div class="passage-header">
+                  <span class="passage-label" id="passageLabel">Teks Bacaan</span>
+                  <button type="button" class="text-btn no-print" id="togglePassageExpandBtn">Perluas Bacaan</button>
+                </div>
+                <div class="passage-content" id="passageContent"></div>
+              </div>
+
+              <!-- Prompt -->
+              <div class="question-prompt" id="questionPrompt"></div>
+
+              <!-- Answer Interactive Area -->
+              <div class="answer-area" id="answerArea"></div>
+
+              <!-- Instant / Review Validation -->
+              <div class="validation-panel hidden" id="validationPanel">
+                <div class="validation-head">
+                  <span class="badge" id="validationStatusBadge">Benar</span>
+                  <span class="mono-meta" id="validationAnswerKey"></span>
+                </div>
+                <p class="validation-explanation" id="validationExplanation"></p>
+              </div>
+            </article>
+
+            <div class="nav-footer no-print">
+              <div class="nav-left">
+                <button type="button" class="btn btn-secondary" id="prevQuestionBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                  Sebelumnya
+                </button>
+                <button type="button" class="btn btn-secondary" id="nextQuestionBtn">
+                  Selanjutnya
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="nav-right">
+                <button type="button" class="btn btn-outline hidden" id="checkSingleBtn">Periksa Jawaban</button>
+                <button type="button" class="btn btn-ghost hidden" id="clearAnswerBtn">Hapus Pilihan</button>
+                <button type="button" class="btn btn-primary" id="finishExamBtn">Selesai & Validasi</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sidebar-column no-print" id="sidebarColumn">
+            <div class="card sidebar-card">
+              <div class="card-head">
+                <h2 class="sidebar-title">Navigasi Soal</h2>
+                <button type="button" class="icon-btn mobile-only" id="closeDrawerBtn" aria-label="Tutup panel">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="stat-pills" id="sidebarStats"></div>
+
+              <div class="filter-row" role="group" aria-label="Filter nomor soal">
+                <button type="button" class="filter-chip active" data-filter="all">Semua</button>
+                <button type="button" class="filter-chip" data-filter="unanswered">Kosong</button>
+                <button type="button" class="filter-chip" data-filter="flagged">Ragu</button>
+              </div>
+
+              <div class="number-grid" id="numberGrid"></div>
+
+              <div class="legend-grid">
+                <span class="legend-item"><i class="dot dot-answered"></i>Terjawab</span>
+                <span class="legend-item"><i class="dot dot-flagged"></i>Ragu</span>
+                <span class="legend-item"><i class="dot dot-correct"></i>Benar</span>
+                <span class="legend-item"><i class="dot dot-wrong"></i>Salah</span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="shortcuts-box">
+                <div class="sub-label">Pintasan Keyboard</div>
+                <div class="shortcut-row"><span>Pindah soal</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+                <div class="shortcut-row"><span>Pilih PG/PGK</span><span><kbd>A</kbd>–<kbd>E</kbd></span></div>
+                <div class="shortcut-row"><span>Tandai ragu</span><span><kbd>F</kbd></span></div>
+                <div class="shortcut-row"><span>Cek jawaban</span><span><kbd>Enter</kbd></span></div>
+              </div>
+
+              <div class="divider"></div>
+
+              <button type="button" class="btn btn-ghost btn-full" id="exitToLobbyBtn">Kembali ke Pengaturan</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Results & Review -->
+      <section id="resultsView" class="view-section hidden">
+        <div class="results-header">
+          <div>
+            <span class="eyebrow">LAPORAN VALIDASI JAWABAN</span>
+            <h1 class="hero-title" id="resultTitle">Hasil Latihan PSAS</h1>
+            <p class="hero-desc" id="resultMeta"></p>
+          </div>
+          <div class="results-actions no-print">
+            <button type="button" class="btn btn-secondary" id="retryWrongBtn">Latih Ulang Soal Salah</button>
+            <button type="button" class="btn btn-secondary" id="exportResultBtn">Unduh Ringkasan</button>
+            <button type="button" class="btn btn-secondary" id="printResultBtn">Cetak / PDF</button>
+            <button type="button" class="btn btn-primary" id="restartFullBtn">Ulangi Paket</button>
+          </div>
+        </div>
+
+        <div class="score-bento">
+          <div class="card score-main-card">
+            <span class="sub-label">Skor Akhir</span>
+            <div class="big-score" id="finalScoreValue">0</div>
+            <span class="badge" id="finalPredicateBadge">Perlu Penguatan</span>
+            <p class="score-sub" id="finalPointsDetail"></p>
+          </div>
+
+          <div class="card breakdown-card">
+            <h2 class="card-title">Ringkasan Jawaban</h2>
+            <div class="metric-row" id="summaryMetrics"></div>
+            <div class="divider"></div>
+            <h3 class="sub-label">Akurasi per Tipe Soal</h3>
+            <div class="type-bars" id="typeAccuracyBars"></div>
+          </div>
+
+          <div class="card topic-card">
+            <h2 class="card-title">Analisis Materi</h2>
+            <p class="card-muted">Diurutkan dari topik yang perlu penguatan lebih.</p>
+            <div class="topic-list" id="topicBreakdownList"></div>
+          </div>
+        </div>
+
+        <div class="review-toolbar no-print">
+          <h2 class="section-heading">Pembahasan Lengkap</h2>
+          <div class="filter-row" id="reviewFilterRow">
+            <button type="button" class="filter-chip active" data-review-filter="all">Semua Soal</button>
+            <button type="button" class="filter-chip" data-review-filter="wrong">Salah & Sebagian</button>
+            <button type="button" class="filter-chip" data-review-filter="correct">Benar Penuh</button>
+          </div>
+        </div>
+
+        <div class="review-list" id="reviewList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden no-print" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <h2 class="card-title" id="confirmTitle">Kumpulkan & Validasi Jawaban?</h2>
+      <p class="card-muted" id="confirmBody"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Periksa Kembali</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmitBtn">Ya, Validasi Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Custom TXT Modal -->
+  <div class="modal-backdrop hidden no-print" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal-card modal-lg">
+      <div class="card-head">
+        <h2 class="card-title" id="importTitle">Impor Paket Soal Format TXT</h2>
+        <button type="button" class="icon-btn" id="closeImportModalBtn" aria-label="Tutup">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <p class="card-muted">Unggah berkas <code>.txt</code> atau tempelkan soal berformat <code>[PG]</code>, <code>[PGK]</code>, atau <code>[BS]</code>.</p>
+      <div class="import-file-row">
+        <input type="file" id="importFileInput" accept=".txt,text/plain">
+      </div>
+      <textarea id="importTextarea" class="clean-textarea" rows="10" placeholder="HEADER: PSAS GASAL ...&#10;&#10;1. [PG] Pertanyaan...&#10;A. Opsi A&#10;[✓] B. Opsi Benar"></textarea>
+      <div class="modal-error hidden" id="importErrorMsg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelImportBtn">Batal</button>
+        <button type="button" class="btn btn-primary" id="parseImportBtn">Muat Paket Soal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop hidden no-print" id="drawerBackdrop"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
