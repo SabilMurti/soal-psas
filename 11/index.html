@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Latihan Soal PSAS Gasal 2026/2027 Kelas XI — PAI & Bahasa Indonesia</title>
+  <title>Latihan Soal PSAS Gasal 2026/2027 Kelas XI — PAI, Bahasa Indonesia & Matematika</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,6 +40,9 @@
           </button>
           <button type="button" class="tab-btn" data-dataset="bindo">
             Bahasa Indonesia <span class="tab-count">20</span>
+          </button>
+          <button type="button" class="tab-btn" data-dataset="mtk">
+            Matematika <span class="tab-count">15</span>
           </button>
           <button type="button" class="tab-btn" id="openImportModalBtn" title="Impor soal format TXT">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -169,6 +172,9 @@
             </div>
 
             <div class="start-row">
+              <button type="button" class="btn btn-secondary btn-lg" id="openStudyReviewBtn">
+                Lihat Kunci &amp; Cara
+              </button>
               <button type="button" class="btn btn-primary btn-lg" id="startSessionBtn">
                 Mulai Sesi Sekarang
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -254,7 +260,7 @@
                   <span class="badge" id="validationStatusBadge">Benar</span>
                   <span class="mono-meta" id="validationAnswerKey"></span>
                 </div>
-                <p class="validation-explanation" id="validationExplanation"></p>
+                <div class="validation-explanation" id="validationExplanation"></div>
               </div>
             </article>
 
@@ -428,6 +434,7 @@
     };
   </script>
   <script src="data.js"></script>
+  <script src="mtk-data.js"></script>
   <script src="../app.js"></script>
 </body>
 </html>

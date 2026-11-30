@@ -1,0 +1,101 @@
+HEADER: PSAS GASAL 2026/2027-MATEMATIKA-KELAS XI
+KEYWORDS: Matematika Keuangan, Bunga Tunggal, Bunga Majemuk, Anuitas, Matriks, Determinan, Transpose, Komposisi Fungsi, Invers Fungsi, Kelas XI
+
+1. [PG] Laras menabung Rp5.000.000,00 di Koperasi Sejahtera dengan bunga tunggal 6% per tahun. Besar bunga yang diperoleh Laras setelah 9 bulan adalah ....
+A. Rp150.000,00
+[✓] B. Rp225.000,00
+C. Rp270.000,00
+D. Rp300.000,00
+E. Rp450.000,00
+
+2. [PG] Pak Amir meminjam uang di Bank Makmur sebesar Rp8.000.000,00 dengan bunga tunggal. Setelah 2 tahun 6 bulan, ia harus mengembalikan seluruh pinjaman sebesar Rp9.400.000,00. Suku bunga tunggal per tahun yang dikenakan adalah ....
+A. 5%
+B. 6%
+[✓] C. 7%
+D. 8%
+E. 9%
+
+3. [PG] Rina ingin mempersiapkan modal untuk membuka usaha percetakan setelah lulus SMK. Ia menyimpan uang sebesar Rp10.000.000,00 di Bank dengan bunga majemuk 10% per tahun. Jika bunga dihitung setiap akhir tahun dan uang tidak diambil selama 3 tahun, jumlah tabungan Rina setelah 3 tahun adalah ....
+A. Rp13.000.000,00
+B. Rp13.100.000,00
+C. Rp13.300.000,00
+[✓] D. Rp13.310.000,00
+E. Rp14.641.000,00
+
+4. [PG] Suatu pinjaman sebesar Rp5.000.000,00 dilunasi dengan sistem anuitas tahunan sebesar Rp1.500.000,00 dengan suku bunga 10% per tahun. Besar angsuran pada akhir tahun kedua adalah ....
+A. Rp400.000,00
+B. Rp1.000.000,00
+C. Rp1.050.000,00
+D. Rp1.085.000,00
+[✓] E. Rp1.100.000,00
+
+5. [PG] Hasna bekerja sebagai staf administrasi di Percetakan Terampil. Setiap hari, percetakan tersebut memproduksi dua jenis produk, yaitu brosur dan poster menggunakan dua mesin cetak. Dalam satu kali proses produksi, data biaya produksi kedua mesin dinyatakan dalam matriks A = [[2, 1], [3, 4]]. Sementara itu, matriks penyesuaian biaya produksi dinyatakan sebagai B = [[1, 0], [-2, 5]]. Karena mesin A digunakan sebanyak dua kali proses produksi, Hasna ingin menghitung selisih total biaya produksi dari mesin B. Jika data dinyatakan dalam operasi matriks 2A - B, maka hasilnya adalah ....
+A. [[5, 2], [4, 13]]
+B. [[3, 2], [4, 3]]
+[✓] C. [[3, 2], [8, 3]]
+D. [[3, -2], [8, 3]]
+E. [[5, 2], [8, 13]]
+
+6. [PG] Diketahui matriks A = [[2, x], [3, 4]]. Jika determinan matriks A adalah -1, maka nilai x adalah ....
+A. -3
+B. -1
+C. 1
+[✓] D. 3
+E. 5
+
+7. [PG] Diketahui f(x) = 2x + 3 dan g(x) = x² - 1. Rumus fungsi (f o g)(x) adalah ....
+[✓] A. 2x² + 1
+B. 2x² + 5
+C. 4x² + 12x + 8
+D. 2x² - 1
+E. 2x² + 3
+
+8. [PG] Diketahui f(x) = x + 4 dan (g o f)(x) = 3x + 2. Rumus fungsi g(x) adalah ....
+A. 3x + 10
+[✓] B. 3x - 10
+C. 3x - 2
+D. 3x + 14
+E. x - 2
+
+9. [PG] Diketahui f(x) = (2x + 1)/(x - 3), dengan x ≠ 3. Invers fungsi f, yaitu f⁻¹(x), adalah ....
+A. (3x - 1)/(x - 2), x ≠ 2
+B. (3x + 1)/(x + 2), x ≠ -2
+C. (x - 3)/(2x + 1), x ≠ -1/2
+D. (2x - 1)/(x + 3), x ≠ -3
+[✓] E. (3x + 1)/(x - 2), x ≠ 2
+
+10. [PG] Diketahui f(x) = (2x - 1)/(x + 4), dengan x ≠ -4. Nilai f⁻¹(3) adalah ....
+A. 13
+B. 11
+C. 1
+D. -11
+[✓] E. -13
+
+11. [PGK] Modal sebesar Rp20.000.000,00 dibungakan dengan bunga majemuk 10% per tahun selama 2 tahun. Pilihlah tiga pernyataan yang benar!
+[✓] A. Bunga pada tahun pertama adalah Rp2.000.000,00.
+[✓] B. Bunga pada tahun kedua adalah Rp2.200.000,00.
+C. Total bunga selama 2 tahun adalah Rp4.000.000,00.
+[✓] D. Modal akhir setelah 2 tahun adalah Rp24.200.000,00.
+E. Jika dihitung dengan bunga tunggal 10% per tahun, modal akhir setelah 2 tahun juga Rp24.200.000,00.
+
+12. [PGK] Suatu pinjaman di Koperasi Anugerah Rp6.000.000,00 dilunasi dengan anuitas Rp2.000.000,00 per tahun dengan suku bunga 5% per tahun. Pilihlah tiga pernyataan yang benar!
+A. Angsuran pada tahun pertama adalah Rp2.000.000,00.
+[✓] B. Bunga pada tahun pertama adalah Rp300.000,00.
+[✓] C. Sisa pinjaman pada akhir tahun pertama adalah Rp4.300.000,00.
+D. Angsuran pada tahun kedua adalah Rp1.700.000,00.
+[✓] E. Bunga pada tahun kedua adalah Rp215.000,00.
+
+13. [PGK] Seorang siswa SMK jurusan PPLG sedang membuat desain poster digital menggunakan komputer. Dalam proses pengolahan gambar, ia menggunakan dua matriks A dan matriks B, untuk mengatur perubahan posisi dan pola gambar. Diketahui matriks A = [[1, 2], [3, 4]] dan B = [[0, 1], [1, 0]]. Pilihlah tiga pernyataan yang benar!
+[✓] A. Determinan matriks A adalah -2.
+B. A + B = [[1, 2], [4, 4]]
+[✓] C. AB = [[2, 1], [4, 3]]
+D. AB = BA.
+[✓] E. Transpose matriks A adalah [[1, 3], [2, 4]].
+
+14. [BS] Sebuah usaha percetakan bernama Percetakan Kreatif Mandiri menggunakan dua mesin digital untuk mengolah desain sebelum dicetak: mesin pertama (mesin A) dengan fungsi f(x) = 3x - 1 dan mesin kedua (mesin B) dengan fungsi g(x) = x² + 2. Dalam proses produksi, kedua mesin dapat digunakan secara berurutan. Hasil pengolahan bergantung pada urutan penggunaan mesin. Diketahui f(x) = 3x - 1 dan g(x) = x² + 2. Tentukan apakah setiap pernyataan berikut Benar atau Salah!
+- [BENAR] (f o g)(x) = 3x² + 5
+- [SALAH] (f o g)(1) = (g o f)(1)
+
+15. [BS] Diketahui fungsi f(x) = 3x - 6. Tentukan apakah setiap pernyataan berikut Benar atau Salah!
+- [BENAR] f⁻¹(x) = (x + 6) / 3
+- [SALAH] f⁻¹(0) = -2

@@ -44,7 +44,7 @@
       'lobbySubtitle', 'lobbyTitle', 'lobbySourceNote', 'lobbyCountMeta',
       'resumeCard', 'resumeTitle', 'resumeMeta', 'resumeSessionBtn', 'discardSessionBtn',
       'subsetFilterRow', 'shuffleQuestionsToggle', 'shuffleOptionsToggle', 'durationWrap', 'examDurationSelect',
-      'startSessionBtn', 'compositionList', 'instructionList', 'keyNoteBox',
+      'startSessionBtn', 'openStudyReviewBtn', 'compositionList', 'instructionList', 'keyNoteBox',
       'historyBox', 'historyList', 'clearHistoryBtn',
       'workspaceLayout', 'progressCounter', 'modeBadge', 'progressBarFill',
       'questionCard', 'qNumPill', 'qTypeBadge', 'qGenreBadge', 'qTopicText', 'flagQuestionBtn', 'flagBtnLabel',
@@ -72,6 +72,18 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function isTrustedDataset(datasetId) {
+    return Boolean(datasetId && datasetId !== 'custom');
+  }
+
+  function renderMediaHtml(image) {
+    if (!image || !image.src || /^(?:https?:)?\/\/|^javascript:/i.test(image.src)) return '';
+    const src = escapeHtml(image.src);
+    const alt = escapeHtml(image.alt || 'Ilustrasi soal');
+    const caption = image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : '';
+    return `<figure class="question-figure"><img src="${src}" alt="${alt}" loading="lazy">${caption}</figure>`;
   }
 
   function shuffleArray(arr) {
@@ -278,7 +290,7 @@
         cloned.options = shuffled.map((opt, idx) => {
           const newKey = letters[idx] || opt.key;
           if (oldAnswerSet.has(opt.key)) newCorrect.push(newKey);
-          return { key: newKey, text: opt.text };
+          return opt.html ? { key: newKey, text: opt.text, html: opt.html } : { key: newKey, text: opt.text };
         });
         cloned.answer = cloned.type === 'pg' ? newCorrect[0] : newCorrect.sort();
       }
@@ -319,6 +331,33 @@
     state.passageExpanded = false;
     saveActiveSession();
     enterWorkspace();
+  }
+
+  function openStudyReview() {
+    const dataset = getActiveDataset();
+    const pool = getFilteredPool();
+    if (!pool.length) return;
+    const subsetSuffix = state.activeSubset !== 'all' ? ` · ${SUBSET_LABELS[state.activeSubset]}` : '';
+
+    state.session = {
+      datasetId: dataset.id,
+      datasetTitle: dataset.title + subsetSuffix,
+      mode: 'study',
+      isStudyMode: true,
+      questions: buildSessionQuestions(pool, false, false),
+      currentIndex: 0,
+      answers: {},
+      checked: {},
+      flagged: {},
+      submitted: true,
+      startedAt: Date.now(),
+      elapsedSeconds: 0,
+      durationSeconds: 0,
+      remainingSeconds: 0
+    };
+    state.reviewFilter = 'all';
+    stopTimer();
+    showResults();
   }
 
   function enterWorkspace() {
@@ -529,8 +568,31 @@
       els.passageBox.classList.add('hidden');
     }
 
-    els.questionPrompt.textContent = q.prompt;
-    renderAnswerArea(q, userAns, isRevealed);
+    const trusted = isTrustedDataset(s.datasetId);
+    if (trusted && q.promptHtml) {
+      els.questionPrompt.classList.add('is-rich');
+      els.questionPrompt.innerHTML = q.promptHtml;
+    } else {
+      els.questionPrompt.classList.remove('is-rich');
+      els.questionPrompt.textContent = q.prompt;
+    }
+
+    let mediaBox = els.questionCard.querySelector('#questionMedia');
+    if (!mediaBox) {
+      mediaBox = document.createElement('div');
+      mediaBox.id = 'questionMedia';
+      mediaBox.className = 'question-media hidden';
+      els.questionPrompt.insertAdjacentElement('afterend', mediaBox);
+    }
+    if (trusted && q.image && q.image.src) {
+      mediaBox.innerHTML = renderMediaHtml(q.image);
+      mediaBox.classList.remove('hidden');
+    } else {
+      mediaBox.innerHTML = '';
+      mediaBox.classList.add('hidden');
+    }
+
+    renderAnswerArea(q, userAns, isRevealed, trusted);
 
     if (isRevealed) {
       const res = evaluateQuestion(q, userAns);
@@ -549,7 +611,11 @@
         els.validationStatusBadge.textContent = res.status === 'unanswered' ? 'Belum Dijawab' : 'Kurang Tepat';
       }
       els.validationAnswerKey.textContent = formatCorrectKeyText(q);
-      els.validationExplanation.textContent = q.explanation || '';
+      if (trusted && q.explanationHtml) {
+        els.validationExplanation.innerHTML = q.explanationHtml;
+      } else {
+        els.validationExplanation.textContent = q.explanation || '';
+      }
     } else {
       els.validationPanel.classList.add('hidden');
     }
@@ -569,7 +635,7 @@
     renderSidebar();
   }
 
-  function renderAnswerArea(q, userAns, isRevealed) {
+  function renderAnswerArea(q, userAns, isRevealed, trusted) {
     if (q.type === 'pg' || q.type === 'pgk') {
       const isMulti = q.type === 'pgk';
       const selectedSet = new Set(
@@ -609,7 +675,7 @@
         html += `
           <button type="button" class="${cls}" data-option-key="${escapeHtml(opt.key)}" ${isRevealed ? 'disabled' : ''}>
             <span class="option-key">${escapeHtml(opt.key)}</span>
-            <span class="option-text">${escapeHtml(opt.text)}</span>
+            <span class="option-text">${trusted && opt.html ? opt.html : escapeHtml(opt.text)}</span>
             ${tag}
           </button>`;
       });
@@ -638,7 +704,7 @@
         const isRowWrong = isRevealed && chosen !== row.answer;
         const rowClass = isRowCorrect ? 'row-correct' : isRowWrong ? 'row-wrong' : '';
 
-        html += `<tr class="${rowClass}"><td>${escapeHtml(row.text)}`;
+        html += `<tr class="${rowClass}"><td>${trusted && row.html ? row.html : escapeHtml(row.text)}`;
         if (isRowWrong) {
           html += `<span class="row-feedback">Seharusnya: <strong>${escapeHtml(row.answer)}</strong></span>`;
         }
@@ -865,7 +931,22 @@
     if (!s) return;
     switchView('results');
 
+    const isStudy = Boolean(s.isStudyMode);
+    const scoreBento = els.resultsView.querySelector('.score-bento');
+    if (scoreBento) scoreBento.classList.toggle('hidden', isStudy);
+    els.reviewFilterRow.classList.toggle('hidden', isStudy);
+
     const stats = computeResults(s);
+    if (isStudy) {
+      els.resultTitle.textContent = `${s.datasetTitle} — Kunci & Pembahasan`;
+      els.resultMeta.textContent = `Mode Pembahasan Lengkap · ${s.questions.length} Soal · Lengkap dengan Rumus & Visual`;
+      els.retryWrongBtn.classList.add('hidden');
+      els.restartFullBtn.textContent = 'Kembali ke Pengaturan';
+      renderReviewList(stats.evaluated);
+      return;
+    }
+
+    els.restartFullBtn.textContent = 'Ulangi Paket';
     els.resultTitle.textContent = s.datasetTitle;
     els.resultMeta.textContent = `${s.mode === 'exam' ? 'Mode Ujian' : 'Mode Latihan'} · Durasi ${formatDuration(s.elapsedSeconds)} · ${s.questions.length} Soal`;
 
@@ -926,17 +1007,50 @@
     renderReviewList(stats.evaluated);
   }
 
+  function renderReviewChoices(q, trusted) {
+    if ((q.type === 'pg' || q.type === 'pgk') && Array.isArray(q.options)) {
+      const expectedSet = new Set(q.type === 'pgk' ? q.answer : [q.answer]);
+      return `<div class="review-choices-list">${q.options
+        .map((opt) => {
+          const isKey = expectedSet.has(opt.key);
+          const label = trusted && opt.html ? opt.html : escapeHtml(opt.text);
+          return `<div class="review-choice-item${isKey ? ' is-key' : ''}">
+            <span class="review-choice-key">${escapeHtml(opt.key)}</span>
+            <span>${label}</span>
+          </div>`;
+        })
+        .join('')}</div>`;
+    }
+    if (q.type === 'kategori' && Array.isArray(q.rows)) {
+      return `<div class="review-choices-list">${q.rows
+        .map((row, i) => {
+          const label = trusted && row.html ? row.html : escapeHtml(row.text);
+          const isBenar = row.answer === 'Benar';
+          return `<div class="review-choice-item${isBenar ? ' is-key' : ''}">
+            <span class="review-choice-key">${i + 1}. ${escapeHtml(row.answer)}</span>
+            <span>${label}</span>
+          </div>`;
+        })
+        .join('')}</div>`;
+    }
+    return '';
+  }
+
   function renderReviewList(evaluatedList) {
     const s = state.session;
+    const trusted = isTrustedDataset(s.datasetId);
+    const isStudy = Boolean(s.isStudyMode);
     document.querySelectorAll('#reviewFilterRow .filter-chip').forEach((chip) => {
       chip.classList.toggle('active', chip.dataset.reviewFilter === state.reviewFilter);
     });
 
-    const filtered = evaluatedList.filter((item) => {
-      if (state.reviewFilter === 'wrong') return item.ev.status !== 'correct';
-      if (state.reviewFilter === 'correct') return item.ev.status === 'correct';
-      return true;
-    });
+    const filtered = isStudy
+      ? evaluatedList
+      : evaluatedList.filter((item) => {
+          if (state.reviewFilter === 'wrong') return item.ev.status !== 'correct';
+          if (state.reviewFilter === 'correct') return item.ev.status === 'correct';
+          return true;
+        });
 
     if (filtered.length === 0) {
       els.reviewList.innerHTML = `<div class="card"><p class="card-muted">Tidak ada soal pada kategori filter ini.</p></div>`;
@@ -945,8 +1059,9 @@
 
     els.reviewList.innerHTML = filtered
       .map(({ q, idx, ev }) => {
-        const statusBadge =
-          ev.status === 'correct'
+        const statusBadge = isStudy
+          ? '<span class="badge badge-info">Kunci Terverifikasi</span>'
+          : ev.status === 'correct'
             ? '<span class="badge badge-green">Benar</span>'
             : ev.status === 'partial'
               ? `<span class="badge badge-yellow">Sebagian (${Math.round(ev.score * 100)}%)</span>`
@@ -956,6 +1071,28 @@
 
         const userText = formatUserAnswerText(q, s.answers[q.id]);
         const keyText = formatCorrectKeyText(q);
+        const promptBlock =
+          trusted && q.promptHtml
+            ? `<div class="question-prompt is-rich">${q.promptHtml}</div>`
+            : `<div class="question-prompt">${escapeHtml(q.prompt)}</div>`;
+        const mediaBlock =
+          trusted && q.image && q.image.src ? `<div class="question-media">${renderMediaHtml(q.image)}</div>` : '';
+        const choicesBlock =
+          isStudy || (trusted && ((q.options && q.options.some((o) => o.html)) || q.type === 'pgk' || q.type === 'kategori'))
+            ? renderReviewChoices(q, trusted)
+            : '';
+        const compareBlock = isStudy
+          ? `<div class="review-answer-compare"><div><strong>${escapeHtml(keyText)}</strong></div></div>`
+          : `<div class="review-answer-compare">
+              <div><strong>Jawaban kamu:</strong> ${escapeHtml(userText)}</div>
+              <div><strong>${escapeHtml(keyText)}</strong></div>
+            </div>`;
+        const explanationBlock =
+          trusted && q.explanationHtml
+            ? `<div class="validation-explanation" style="margin-top:12px;">${q.explanationHtml}</div>`
+            : q.explanation
+              ? `<p class="validation-explanation" style="margin-top:12px;">${escapeHtml(q.explanation)}</p>`
+              : '';
 
         return `
           <article class="card review-card">
@@ -968,12 +1105,11 @@
               ${statusBadge}
             </div>
             ${q.passage ? `<div class="passage-box expanded"><div class="passage-label">Teks Bacaan</div><div class="passage-content">${escapeHtml(q.passage)}</div></div>` : ''}
-            <div class="question-prompt">${escapeHtml(q.prompt)}</div>
-            <div class="review-answer-compare">
-              <div><strong>Jawaban kamu:</strong> ${escapeHtml(userText)}</div>
-              <div><strong>${escapeHtml(keyText)}</strong></div>
-            </div>
-            ${q.explanation ? `<p class="validation-explanation" style="margin-top:12px;">${escapeHtml(q.explanation)}</p>` : ''}
+            ${promptBlock}
+            ${mediaBlock}
+            ${choicesBlock}
+            ${compareBlock}
+            ${explanationBlock}
           </article>`;
       })
       .join('');
@@ -1175,6 +1311,9 @@
     });
 
     els.startSessionBtn.addEventListener('click', () => startNewSession());
+    if (els.openStudyReviewBtn) {
+      els.openStudyReviewBtn.addEventListener('click', openStudyReview);
+    }
 
     els.resumeSessionBtn.addEventListener('click', () => {
       const saved = loadSavedSession();
@@ -1397,6 +1536,11 @@
   function init() {
     cacheElements();
     loadPreferences();
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('mapel') || (window.location.hash ? window.location.hash.slice(1) : '');
+    if (requested && getDatasets()[requested]) {
+      state.activeDatasetId = requested;
+    }
     bindEvents();
     switchView('lobby');
     renderLobby();
