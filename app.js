@@ -86,6 +86,22 @@
     return `<figure class="question-figure"><img src="${src}" alt="${alt}" loading="lazy">${caption}</figure>`;
   }
 
+  function renderMathIn(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false,
+        strict: 'ignore'
+      });
+    } catch (_) {}
+  }
+
   function shuffleArray(arr) {
     const copy = arr.slice();
     for (let i = copy.length - 1; i > 0; i -= 1) {
@@ -576,6 +592,7 @@
       els.questionPrompt.classList.remove('is-rich');
       els.questionPrompt.textContent = q.prompt;
     }
+    if (trusted) renderMathIn(els.questionPrompt);
 
     let mediaBox = els.questionCard.querySelector('#questionMedia');
     if (!mediaBox) {
@@ -593,6 +610,7 @@
     }
 
     renderAnswerArea(q, userAns, isRevealed, trusted);
+    if (trusted) renderMathIn(els.answerArea);
 
     if (isRevealed) {
       const res = evaluateQuestion(q, userAns);
@@ -616,6 +634,7 @@
       } else {
         els.validationExplanation.textContent = q.explanation || '';
       }
+      if (trusted) renderMathIn(els.validationExplanation);
     } else {
       els.validationPanel.classList.add('hidden');
     }
@@ -1113,6 +1132,7 @@
           </article>`;
       })
       .join('');
+    if (trusted) renderMathIn(els.reviewList);
   }
 
   function exportSummary() {
