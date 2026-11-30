@@ -5,7 +5,10 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
 function serveExistingAssetsPlugin(): Plugin {
-  const mtkAssetsDir = path.resolve(import.meta.dirname, '11/assets');
+  const assetMounts: Array<[string, string]> = [
+    ['/11/assets', path.resolve(import.meta.dirname, '11/assets')],
+    ['/12/assets', path.resolve(import.meta.dirname, '12/assets')]
+  ];
   const handleRedirect11 = (
     req: { url?: string },
     res: { statusCode: number; setHeader: (k: string, v: string) => void; end: () => void },
@@ -28,18 +31,21 @@ function serveExistingAssetsPlugin(): Plugin {
     name: 'serve-existing-mtk-assets',
     configureServer(server) {
       server.middlewares.use(handleRedirect11);
-      server.middlewares.use('/11/assets', (req, res, next) => {
-        const cleanUrl = (req.url || '/').split('?')[0];
-        const target = path.resolve(mtkAssetsDir, `.${cleanUrl}`);
-        if (!target.startsWith(mtkAssetsDir) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
-          next();
-          return;
-        }
-        if (target.endsWith('.png')) res.setHeader('Content-Type', 'image/png');
-        else if (target.endsWith('.jpg') || target.endsWith('.jpeg')) res.setHeader('Content-Type', 'image/jpeg');
-        else if (target.endsWith('.svg')) res.setHeader('Content-Type', 'image/svg+xml');
-        fs.createReadStream(target).pipe(res);
-      });
+      for (const [routePrefix, baseDir] of assetMounts) {
+        server.middlewares.use(routePrefix, (req, res, next) => {
+          const cleanUrl = (req.url || '/').split('?')[0];
+          const target = path.resolve(baseDir, `.${cleanUrl}`);
+          const rel = path.relative(baseDir, target);
+          if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+            next();
+            return;
+          }
+          if (target.endsWith('.png')) res.setHeader('Content-Type', 'image/png');
+          else if (target.endsWith('.jpg') || target.endsWith('.jpeg')) res.setHeader('Content-Type', 'image/jpeg');
+          else if (target.endsWith('.svg')) res.setHeader('Content-Type', 'image/svg+xml');
+          fs.createReadStream(target).pipe(res);
+        });
+      }
     },
     configurePreviewServer(server) {
       server.middlewares.use(handleRedirect11);
@@ -69,6 +75,7 @@ export default defineConfig({
             { name: 'vendor-motion', test: /node_modules\/(framer-motion|motion-dom|motion-utils)\// },
             { name: 'vendor-ui', test: /node_modules\/(@radix-ui|lucide-react|sonner)\// },
             { name: 'data-xii', test: /client\/src\/data\/xii\.ts/ },
+            { name: 'data-xii-mtk', test: /client\/src\/data\/xii\// },
             { name: 'data-xi', test: /client\/src\/data\/xi\// }
           ]
         }

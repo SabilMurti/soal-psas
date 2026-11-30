@@ -222,4 +222,25 @@ describe('PSAS Studio App integration', () => {
       vi.useRealTimers();
     }
   });
+
+  it('renders Matematika XII workspace, asset image resolution, and full KaTeX solution breakdown', () => {
+    render(<App initialGrade="12" />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Matematika/i })[0]);
+    expect(screen.getByRole('heading', { name: /Matematika — Kelas XII/i })).toBeInTheDocument();
+    expect(screen.getByText('15 Butir Soal')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Mulai Sesi Sekarang/i }));
+    expect(screen.getByText(/Sebuah drone mengambil gambar udara/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /7,\s*3/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Periksa Jawaban/i }));
+    expect(screen.getByText('Jawaban Benar')).toBeInTheDocument();
+    expect(screen.getByText('Keterangan Simbol')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Diagram alur translasi/i })).toBeInTheDocument();
+
+    // Navigate to question 3 to verify 12/assets/mtk/ image URL resolution
+    fireEvent.click(screen.getByRole('button', { name: '3' }));
+    const img = screen.getByAltText(/Ilustrasi lintasan awal bola/i);
+    expect(img).toHaveAttribute('src', './12/assets/mtk/q3-translasi-bola.png');
+  });
 });

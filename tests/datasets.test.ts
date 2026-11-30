@@ -11,6 +11,7 @@ describe('PSAS datasets integrity', () => {
   it('contains exact question counts for Grade XII and Grade XI', () => {
     expect(BUILTIN_DATASETS_BY_GRADE['12'].pai.questions).toHaveLength(30);
     expect(BUILTIN_DATASETS_BY_GRADE['12'].bindo.questions).toHaveLength(20);
+    expect(BUILTIN_DATASETS_BY_GRADE['12'].mtk.questions).toHaveLength(15);
     expect(BUILTIN_DATASETS_BY_GRADE['11'].pai.questions).toHaveLength(30);
     expect(BUILTIN_DATASETS_BY_GRADE['11'].bindo.questions).toHaveLength(20);
     expect(BUILTIN_DATASETS_BY_GRADE['11'].mtk.questions).toHaveLength(15);
@@ -41,32 +42,34 @@ describe('PSAS datasets integrity', () => {
     }
   });
 
-  it('verifies all Matematika XI images exist on disk and KaTeX renders with zero errors', () => {
-    const mtk = BUILTIN_DATASETS_BY_GRADE['11'].mtk;
-    for (const q of mtk.questions) {
-      if (q.image) {
-        const imgPath = path.join(repoRoot, q.image.src);
-        expect(fs.existsSync(imgPath), `Missing image ${imgPath}`).toBe(true);
-      }
+  it('verifies all Matematika XI and XII images exist on disk and KaTeX renders with zero errors', () => {
+    for (const grade of ['11', '12'] as const) {
+      const mtk = BUILTIN_DATASETS_BY_GRADE[grade].mtk;
+      for (const q of mtk.questions) {
+        if (q.image) {
+          const imgPath = path.join(repoRoot, q.image.src);
+          expect(fs.existsSync(imgPath), `Missing image ${imgPath}`).toBe(true);
+        }
 
-      expect(q.solution).toBeDefined();
-      const fields = [
-        q.promptHtml,
-        ...(q.options || []).map((o) => o.html),
-        ...(q.rows || []).map((r) => r.html),
-        q.solution?.summary,
-        q.solution?.concept,
-        ...(q.solution?.known || []),
-        q.solution?.formula,
-        ...(q.solution?.legend || []),
-        ...(q.solution?.steps || []),
-        q.solution?.tableHtml,
-        q.solution?.note
-      ].filter((v): v is string => Boolean(v));
+        expect(q.solution).toBeDefined();
+        const fields = [
+          q.promptHtml,
+          ...(q.options || []).map((o) => o.html),
+          ...(q.rows || []).map((r) => r.html),
+          q.solution?.summary,
+          q.solution?.concept,
+          ...(q.solution?.known || []),
+          q.solution?.formula,
+          ...(q.solution?.legend || []),
+          ...(q.solution?.steps || []),
+          q.solution?.tableHtml,
+          q.solution?.note
+        ].filter((v): v is string => Boolean(v));
 
-      for (const raw of fields) {
-        const rendered = renderHtmlWithKatex(raw);
-        expect(rendered).not.toContain('katex-error');
+        for (const raw of fields) {
+          const rendered = renderHtmlWithKatex(raw);
+          expect(rendered).not.toContain('katex-error');
+        }
       }
     }
   });
