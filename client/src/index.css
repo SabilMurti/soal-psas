@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --bg-canvas: #f7f6f3;
+    --bg-surface: #ffffff;
+    --bg-subtle: #fbfbfa;
+    --bg-muted: #f1f0ec;
+    --border-color: #e6e4de;
+    --border-strong: #d4d2ca;
+
+    --text-primary: #18181b;
+    --text-body: #2f3437;
+    --text-secondary: #686764;
+    --text-muted: #8a8985;
+
+    --accent-dark: #18181b;
+    --accent-hover: #2e2e32;
+    --accent-fg: #ffffff;
+
+    --green-bg: #edf5ef;
+    --green-text: #225e33;
+    --green-border: #c2dec8;
+
+    --red-bg: #fdecec;
+    --red-text: #9f2a2a;
+    --red-border: #f2c4c6;
+
+    --blue-bg: #e6f3fd;
+    --blue-text: #1c6496;
+    --blue-border: #badcf5;
+
+    --yellow-bg: #fcf3da;
+    --yellow-text: #8c5c00;
+    --yellow-border: #e8d39a;
+
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --q-font-size: 15.5px;
+  }
+
+  :root.dark {
+    --bg-canvas: #121316;
+    --bg-surface: #1a1c21;
+    --bg-subtle: #202329;
+    --bg-muted: #262a31;
+    --border-color: #2e323b;
+    --border-strong: #404652;
+
+    --text-primary: #f3f1ec;
+    --text-body: #d8d5ce;
+    --text-secondary: #a19f98;
+    --text-muted: #7d7b74;
+
+    --accent-dark: #f3f1ec;
+    --accent-hover: #dcd9d0;
+    --accent-fg: #141518;
+
+    --green-bg: rgba(34, 94, 51, 0.24);
+    --green-text: #7ee29a;
+    --green-border: rgba(126, 226, 154, 0.35);
+
+    --red-bg: rgba(159, 42, 42, 0.25);
+    --red-text: #fda4a4;
+    --red-border: rgba(253, 164, 164, 0.35);
+
+    --blue-bg: rgba(28, 100, 150, 0.24);
+    --blue-text: #80c9fa;
+    --blue-border: rgba(128, 201, 250, 0.35);
+
+    --yellow-bg: rgba(140, 92, 0, 0.25);
+    --yellow-text: #f7cf6c;
+    --yellow-border: rgba(247, 207, 108, 0.35);
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.q-body-text {
+  font-size: var(--q-font-size);
+  line-height: 1.68;
+}
+
+.q-passage-text {
+  font-size: calc(var(--q-font-size) - 0.5px);
+  line-height: 1.76;
+}
+
+.q-passage-poem {
+  font-family: var(--font-serif);
+  font-size: calc(var(--q-font-size) + 0.5px);
+  line-height: 1.85;
+}
+
+.q-option-text {
+  font-size: calc(var(--q-font-size) - 0.5px);
+  line-height: 1.55;
+}
+
+/* Prevent KaTeX or wide tables from ever pushing mobile viewport horizontally */
+.rich-math-root {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.rich-math-root p {
+  margin: 0 0 0.625rem;
+}
+
+.rich-math-root p:last-child {
+  margin-bottom: 0;
+}
+
+.rich-math-root ul {
+  margin: 0.375rem 0 0.625rem;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.rich-math-root li + li {
+  margin-top: 0.25rem;
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+.katex-display-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0.25rem;
+  margin: 0.375rem 0 0.25rem;
+}
+
+.katex-display-wrap .katex-display {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .katex-display-wrap .katex {
+    font-size: 0.92em;
+  }
+}
+
+/* Solution tables */
+.solution-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  color: var(--text-body);
+}
+
+.solution-table th,
+.solution-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.solution-table tr:last-child td {
+  border-bottom: none;
+}
+
+.solution-table th {
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.solution-table td.num,
+.solution-table th.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.solution-table tr.hl-row {
+  background: var(--green-bg);
+  font-weight: 600;
+  color: var(--green-text);
+}
+
+/* Hide scrollbars on horizontal subject strip */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #18181b !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-full-passage {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .print-card-avoid {
+    break-inside: avoid;
+  }
+}
