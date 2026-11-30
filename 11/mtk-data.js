@@ -43,7 +43,7 @@
     sourceLabel:
       'Sumber: 11/MTK11/PSAS GASAL 2026_2027 MATEMATIKA KELAS XI.pdf, Screenshot Soal PGK & Matriks B/S, serta XI/jawaban-matematika-xi.txt',
     keyNote:
-      'Seluruh 15 butir soal bersumber langsung dari PDF dan gambar naskah PSAS Matematika Kelas XI. Pilihan yang sempat tertandai pada PDF/screenshot asli sudah dikoreksi dan diverifikasi 100% beserta rumus, langkah penyelesaian, tabel, dan diagram visual.',
+      'Seluruh 15 butir soal bersumber langsung dari PDF dan gambar naskah PSAS Matematika Kelas XI; kunci jawaban dan pembahasan lengkap (rumus, langkah penyelesaian, tabel, dan diagram visual) disusun teliti sesuai materi Matematika Kelas XI.',
     defaultMinutes: 75,
     instructions: [
       'Nomor 1–10 (Pilihan Ganda): Pilih satu jawaban yang paling tepat.',
@@ -75,7 +75,7 @@
         explanation:
           'Diketahui M₀ = Rp5.000.000,00; i = 6%/tahun; n = 9 bulan = 9/12 = 3/4 tahun. Rumus bunga tunggal: B = M₀ × i × (n/12) = 5.000.000 × (6/100) × (9/12) = 300.000 × 3/4 = Rp225.000,00. Jawaban: B.',
         explanationHtml: solBox({
-          summary: 'Kunci: <strong>B. Rp225.000,00</strong> (Catatan: opsi Rp450.000,00 yang terpilih pada PDF asli keliru).',
+          summary: 'Kunci: <strong>B. Rp225.000,00</strong>',
           formula: `${math('B = M<sub>0</sub> × i × ' + frac('n', '12'))} &nbsp;|&nbsp; dengan ${math('M<sub>0</sub> = Rp5.000.000,00')}, ${math('i = 6%')}/tahun, ${math('n = 9')} bulan`,
           steps: [
             `Ubah satuan waktu dari bulan ke tahun: ${math('t = ' + frac('9', '12') + ' = ' + frac('3', '4'))} tahun.`,
@@ -126,7 +126,7 @@
         explanation:
           'Total bunga B = Rp9.400.000 - Rp8.000.000 = Rp1.400.000,00. Waktu t = 2 tahun 6 bulan = 2,5 tahun. Dari B = M₀ × i × t diperoleh 1.400.000 = 8.000.000 × i × 2,5 = 20.000.000 × i, sehingga i = 1.400.000 / 20.000.000 = 0,07 = 7%. Jawaban: C.',
         explanationHtml: solBox({
-          summary: 'Kunci: <strong>C. 7%</strong> (Catatan: opsi 9% yang terpilih pada PDF asli keliru).',
+          summary: 'Kunci: <strong>C. 7%</strong>',
           formula: `${math('B = M<sub>t</sub> − M<sub>0</sub>')} &nbsp;dan&nbsp; ${math('i = ' + frac('B', 'M<sub>0</sub> × t') + ' × 100%')}`,
           steps: [
             `Hitung besar bunga total selama masa pinjaman: ${math('B = 9.400.000 − 8.000.000 = Rp1.400.000,00')}.`,
@@ -178,7 +178,7 @@
         explanation:
           'Bunga majemuk: Mₙ = M₀(1 + i)ⁿ. Dengan M₀ = 10.000.000, i = 10% = 0,1, n = 3: M₃ = 10.000.000 × (1,1)³ = 10.000.000 × 1,331 = Rp13.310.000,00. Jawaban: D.',
         explanationHtml: solBox({
-          summary: 'Kunci: <strong>D. Rp13.310.000,00</strong> (Catatan: Rp13.300.000,00 pada PDF asli keliru).',
+          summary: 'Kunci: <strong>D. Rp13.310.000,00</strong>',
           formula: `${math('M<sub>n</sub> = M<sub>0</sub>(1 + i)<sup>n</sup>')} &nbsp;|&nbsp; ${math('M<sub>0</sub> = Rp10.000.000')}, ${math('i = 0,1')}, ${math('n = 3')}`,
           steps: [
             `Substitusi ke rumus modal akhir: ${math('M<sub>3</sub> = 10.000.000 × (1 + 0,1)<sup>3</sup> = 10.000.000 × (1,1)<sup>3</sup>')}.`,
@@ -293,7 +293,7 @@
         explanation:
           'Langkah 1: 2A = 2 × [[2, 1], [3, 4]] = [[4, 2], [6, 8]]. Langkah 2: 2A − B = [[4, 2], [6, 8]] − [[1, 0], [-2, 5]] = [[4-1, 2-0], [6-(-2), 8-5]] = [[3, 2], [8, 3]]. Perhatikan baris 2 kolom 1: 6 − (−2) = 6 + 2 = 8. Jawaban: C (Opsi 3).',
         explanationHtml: solBox({
-          summary: `Kunci: <strong>C (Opsi 3)</strong> yaitu ${mat(3, 2, 8, 3)} (Catatan: Opsi 5 yang terpilih pada PDF asli keliru karena menjumlahkan ${math('2A + B')}).`,
+          summary: `Kunci: <strong>C (Opsi 3)</strong> yaitu ${mat(3, 2, 8, 3)}`,
           formula: `Perkalian skalar ${math('kA')} mengalikan tiap elemen dengan ${math('k')}, lalu pengurangan ${math('2A − B')} mengurangkan elemen-elemen yang seletak.`,
           steps: [
             `Hitung perkalian skalar ${math('2A')}: ${math('2' + mat(2, 1, 3, 4) + ' = ' + mat('2×2', '2×1', '2×3', '2×4') + ' = ' + mat(4, 2, 6, 8))}.`,
@@ -344,7 +344,7 @@
         explanation:
           'det(A) = (2)(4) − (x)(3) = 8 − 3x. Karena det(A) = −1, maka 8 − 3x = −1 ⇒ −3x = −9 ⇒ x = 3. Jawaban: D.',
         explanationHtml: solBox({
-          summary: 'Kunci: <strong>D. 3</strong> (Catatan: opsi −1 pada PDF asli keliru).',
+          summary: 'Kunci: <strong>D. 3</strong>',
           formula: `Untuk ${math('A = ' + mat('<var>a</var>', '<var>b</var>', '<var>c</var>', '<var>d</var>'))}, berlaku ${math('det(A) = ad − bc')}`,
           steps: [
             `Terapkan rumus determinan pada ${math('A = ' + mat(2, '<var>x</var>', 3, 4))}: ${math('det(A) = (2)(4) − (x)(3) = 8 − 3x')}.`,
@@ -390,7 +390,7 @@
         explanation:
           '(f o g)(x) = f(g(x)) = 2(g(x)) + 3 = 2(x² − 1) + 3 = 2x² − 2 + 3 = 2x² + 1. Jawaban: A.',
         explanationHtml: solBox({
-          summary: `Kunci: <strong>A. ${math('2x<sup>2</sup> + 1')}</strong> (Catatan: opsi E pada PDF asli keliru).`,
+          summary: `Kunci: <strong>A. ${math('2x<sup>2</sup> + 1')}</strong>`,
           formula: `${math('(f ∘ g)(x) = f(g(x))')} — fungsi kanan (${math('g')}) disubstitusikan ke variabel ${math('x')} pada fungsi kiri (${math('f')}).`,
           steps: [
             `Tuliskan definisi komposisi: ${math('(f ∘ g)(x) = f(g(x)) = f(x<sup>2</sup> − 1)')}.`,
@@ -439,7 +439,7 @@
         explanation:
           '(g o f)(x) = g(f(x)) = g(x + 4) = 3x + 2. Misalkan u = x + 4, maka x = u − 4. Jadi g(u) = 3(u − 4) + 2 = 3u − 12 + 2 = 3u − 10, sehingga g(x) = 3x − 10. Jawaban: B.',
         explanationHtml: solBox({
-          summary: `Kunci: <strong>B. ${math('3x − 10')}</strong> (Catatan: opsi C pada PDF asli keliru).`,
+          summary: `Kunci: <strong>B. ${math('3x − 10')}</strong>`,
           formula: `${math('(g ∘ f)(x) = g(f(x)) = 3x + 2')} &nbsp;dengan pemisalan&nbsp; ${math('u = f(x)')}`,
           steps: [
             `Substitusi ${math('f(x) = x + 4')} ke persamaan komposisi: ${math('g(x + 4) = 3x + 2')}.`,
@@ -489,7 +489,7 @@
         explanation:
           'Misalkan y = (2x + 1)/(x − 3) ⇒ y(x − 3) = 2x + 1 ⇒ xy − 3y = 2x + 1 ⇒ xy − 2x = 3y + 1 ⇒ x(y − 2) = 3y + 1 ⇒ x = (3y + 1)/(y − 2). Jadi f⁻¹(x) = (3x + 1)/(x − 2), dengan x ≠ 2. Jawaban: E.',
         explanationHtml: solBox({
-          summary: `Kunci: <strong>E. ${math(frac('3x + 1', 'x − 2') + ', x ≠ 2')}</strong> (Catatan: opsi D pada PDF asli keliru).`,
+          summary: `Kunci: <strong>E. ${math(frac('3x + 1', 'x − 2') + ', x ≠ 2')}</strong>`,
           formula: `Cara aljabar: ubah ${math('y = f(x)')} menjadi ${math('x = ...')} &nbsp;|&nbsp; Rumus cepat: ${math('f(x) = ' + frac('ax + b', 'cx + d') + ' ⇒ f<sup>−1</sup>(x) = ' + frac('−dx + b', 'cx − a'))}`,
           steps: [
             `Misalkan ${math('y = ' + frac('2x + 1', 'x − 3'))}, lalu kalikan silang: ${math('y(x − 3) = 2x + 1 ⇒ xy − 3y = 2x + 1')}.`,
@@ -544,7 +544,7 @@
         explanation:
           'Gunakan sifat f⁻¹(3) = a ⇔ f(a) = 3, sehingga (2a − 1)/(a + 4) = 3 ⇒ 2a − 1 = 3a + 12 ⇒ −a = 13 ⇒ a = −13. Atau cari rumus invers f⁻¹(x) = (−4x − 1)/(x − 2), lalu f⁻¹(3) = (−12 − 1)/(3 − 2) = −13. Jawaban: E.',
         explanationHtml: solBox({
-          summary: 'Kunci: <strong>E. −13</strong> (Catatan: opsi 1 pada PDF asli keliru).',
+          summary: 'Kunci: <strong>E. −13</strong>',
           formula: `Sifat dasar invers: ${math('f<sup>−1</sup>(k) = a &nbsp;⇔&nbsp; f(a) = k')}`,
           steps: [
             `Misalkan ${math('f<sup>−1</sup>(3) = a')}, sehingga berlaku ${math('f(a) = 3')}.`,
@@ -588,7 +588,7 @@
         explanation:
           'Bunga tahun 1: 10% × 20.000.000 = Rp2.000.000,00 (A benar), saldo menjadi Rp22.000.000,00. Bunga tahun 2: 10% × 22.000.000 = Rp2.200.000,00 (B benar). Modal akhir majemuk: Rp24.200.000,00 (D benar). Total bunga majemuk seharusnya Rp4.200.000,00 (C salah), sedangkan modal akhir bunga tunggal hanya Rp24.000.000,00 (E salah). Kunci: A, B, D.',
         explanationHtml: solBox({
-          summary: 'Kunci: <strong>A, B, dan D</strong> (Catatan: centang B, C, E pada screenshot asli keliru).',
+          summary: 'Kunci: <strong>A, B, dan D</strong>',
           formula: `Bunga Majemuk: ${math('M<sub>n</sub> = M<sub>0</sub>(1 + i)<sup>n</sup>')} &nbsp;|&nbsp; Bunga Tunggal: ${math('M<sub>t</sub> = M<sub>0</sub>(1 + i · t)')}`,
           steps: [
             `<strong>Tahun 1:</strong> ${math('B<sub>1</sub> = 10% × 20.000.000 = <strong>Rp2.000.000,00</strong>')} → saldo menjadi ${math('M<sub>1</sub> = Rp22.000.000,00')} (Opsi <strong>A Benar</strong>).`,
@@ -710,7 +710,7 @@
         explanation:
           'A benar: det(A) = (1)(4) − (2)(3) = 4 − 6 = −2. B salah: A + B = [[1+0, 2+1], [3+1, 4+0]] = [[1, 3], [4, 4]] (bukan [[1, 2], [4, 4]]). C benar: AB = [[1·0+2·1, 1·1+2·0], [3·0+4·1, 3·1+4·0]] = [[2, 1], [4, 3]]. D salah: BA = [[3, 4], [1, 2]] ≠ AB. E benar: Aᵀ = [[1, 3], [2, 4]]. Kunci: A, C, E.',
         explanationHtml: solBox({
-          summary: 'Kunci: <strong>A, C, dan E</strong> (Catatan: centang B, D, E pada screenshot asli keliru).',
+          summary: 'Kunci: <strong>A, C, dan E</strong>',
           formula: `Cek 5 sifat matriks pada ${math('A = ' + mat(1, 2, 3, 4))} dan ${math('B = ' + mat(0, 1, 1, 0))}`,
           steps: [
             `<strong>Opsi A (Benar):</strong> ${math('det(A) = (1)(4) − (2)(3) = 4 − 6 = <strong>−2</strong>')}.`,

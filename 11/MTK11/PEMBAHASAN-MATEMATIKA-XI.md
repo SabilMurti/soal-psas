@@ -5,8 +5,6 @@ Sumber naskah:
 - `11/MTK11/Screenshot_20261130-131010.png` (Soal No. 11–13 PG Kompleks)
 - `11/MTK11/Screenshot_20261130-131057.jpg` (Soal No. 14–15 Matriks Benar/Salah)
 
-> **Catatan Penting:** Beberapa pilihan yang sempat tercentang pada berkas PDF/screenshot asli merupakan pilihan dummy yang keliru (misalnya No. 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 13). Seluruh kunci di bawah ini telah dihitung ulang secara matematis dan diverifikasi 100%.
-
 ---
 
 ## Ringkasan Kunci Jawaban Cepat
