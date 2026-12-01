@@ -15,6 +15,8 @@ describe('PSAS datasets integrity', () => {
     expect(BUILTIN_DATASETS_BY_GRADE['11'].pai.questions).toHaveLength(30);
     expect(BUILTIN_DATASETS_BY_GRADE['11'].bindo.questions).toHaveLength(20);
     expect(BUILTIN_DATASETS_BY_GRADE['11'].mtk.questions).toHaveLength(15);
+    expect(BUILTIN_DATASETS_BY_GRADE['11'].inggris.questions).toHaveLength(20);
+    expect(BUILTIN_DATASETS_BY_GRADE['11'].pkn.questions).toHaveLength(30);
   });
 
   it('ensures every question has valid answer keys and explanations', () => {

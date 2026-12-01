@@ -243,4 +243,26 @@ describe('PSAS Studio App integration', () => {
     const img = screen.getByAltText(/Ilustrasi lintasan awal bola/i);
     expect(img).toHaveAttribute('src', './12/assets/mtk/q3-translasi-bola.png');
   });
+
+  it('supports Bahasa Inggris XI and PKn XI workspaces with MCMA and B/S grids', () => {
+    render(<App initialGrade="11" />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Bahasa Inggris/i })[0]);
+    expect(screen.getByRole('heading', { name: /Bahasa Inggris — Kelas XI/i })).toBeInTheDocument();
+    expect(screen.getByText('20 Butir Soal')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Mulai Sesi Sekarang/i }));
+    expect(screen.getByText(/Good morning, BRI Patimura/i)).toBeInTheDocument();
+    expect(screen.getByText(/What was the message of Mr\. Hermanto\?/i)).toBeInTheDocument();
+
+    // Verify PKn XI switch & PGK + Benar/Salah grid
+    fireEvent.click(screen.getAllByRole('button', { name: /PKn/i })[0]);
+    expect(screen.getByRole('heading', { name: /PKn \/ Pendidikan Pancasila — Kelas XI/i })).toBeInTheDocument();
+    expect(screen.getByText('30 Butir Soal')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Mulai Sesi Sekarang/i }));
+    fireEvent.click(screen.getByRole('button', { name: '29' }));
+    fireEvent.click(screen.getByLabelText(/Apabila suatu Peraturan Daerah .* - Salah/i));
+    fireEvent.click(screen.getByRole('button', { name: /Periksa Jawaban/i }));
+    expect(screen.getByText('Jawaban Benar')).toBeInTheDocument();
+  });
 });

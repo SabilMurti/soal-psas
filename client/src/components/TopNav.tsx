@@ -16,6 +16,20 @@ import { cn } from '../utils/cn';
 import { formatDuration } from '../utils/quizEngine';
 import type { ThemeMode } from '../utils/storage';
 
+const SUBJECT_TAB_LABELS: Record<string, { full: string; compact: string }> = {
+  pai: { full: 'PAI & Budi Pekerti', compact: 'PAI' },
+  bindo: { full: 'Bahasa Indonesia', compact: 'B. Indonesia' },
+  mtk: { full: 'Matematika', compact: 'Matematika' },
+  inggris: { full: 'Bahasa Inggris', compact: 'B. Inggris' },
+  pkn: { full: 'PKn', compact: 'PKn' }
+};
+
+function getSubjectTabLabel(ds: Dataset, compact: boolean): string {
+  const entry = SUBJECT_TAB_LABELS[ds.id];
+  if (entry) return compact ? entry.compact : entry.full;
+  return ds.title;
+}
+
 type TopNavProps = {
   grade: GradeId;
   datasets: DatasetMap;
@@ -146,25 +160,18 @@ export function TopNav({
                 {/* Desktop Subject Tabs */}
                 <nav
                   aria-label="Pilih mata pelajaran"
-                  className="hidden items-center gap-1 rounded-lg border border-[var(--border-color)] bg-[var(--bg-muted)] p-1 lg:flex"
+                  className="no-scrollbar hidden min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-[var(--border-color)] bg-[var(--bg-muted)] p-1 lg:flex"
                 >
                   {datasetList.map((ds) => {
                     const active = ds.id === activeDatasetId;
-                    const shortLabel =
-                      ds.id === 'pai'
-                        ? 'PAI & Budi Pekerti'
-                        : ds.id === 'bindo'
-                          ? 'Bahasa Indonesia'
-                          : ds.id === 'mtk'
-                            ? 'Matematika'
-                            : ds.title;
+                    const shortLabel = getSubjectTabLabel(ds, false);
                     return (
                       <button
                         key={ds.id}
                         type="button"
                         onClick={() => onSelectDataset(ds.id)}
                         className={cn(
-                          'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12.5px] font-medium whitespace-nowrap transition',
+                          'inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12.5px] font-medium whitespace-nowrap transition',
                           active
                             ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xs'
                             : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -298,14 +305,7 @@ export function TopNav({
                 >
                   {datasetList.map((ds) => {
                     const active = ds.id === activeDatasetId;
-                    const shortLabel =
-                      ds.id === 'pai'
-                        ? 'PAI'
-                        : ds.id === 'bindo'
-                          ? 'B. Indonesia'
-                          : ds.id === 'mtk'
-                            ? 'Matematika'
-                            : ds.title;
+                    const shortLabel = getSubjectTabLabel(ds, true);
                     return (
                       <button
                         key={ds.id}

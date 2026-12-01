@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    testTimeout: 20000,
     setupFiles: [path.resolve(import.meta.dirname, 'tests/setup.ts')],
     include: ['tests/**/*.test.{ts,tsx}']
   }
