@@ -21,7 +21,9 @@ const SUBJECT_TAB_LABELS: Record<string, { full: string; compact: string }> = {
   bindo: { full: 'Bahasa Indonesia', compact: 'B. Indonesia' },
   mtk: { full: 'Matematika', compact: 'Matematika' },
   inggris: { full: 'Bahasa Inggris', compact: 'B. Inggris' },
-  pkn: { full: 'PKn', compact: 'PKn' }
+  pkn: { full: 'PKn', compact: 'PKn' },
+  bjawa: { full: 'Bahasa Jawa', compact: 'B. Jawa' },
+  kik: { full: 'KIK', compact: 'KIK' }
 };
 
 function getSubjectTabLabel(ds: Dataset, compact: boolean): string {

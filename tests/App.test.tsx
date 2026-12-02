@@ -265,4 +265,25 @@ describe('PSAS Studio App integration', () => {
     fireEvent.click(screen.getByRole('button', { name: /Periksa Jawaban/i }));
     expect(screen.getByText('Jawaban Benar')).toBeInTheDocument();
   });
+
+  it('supports Bahasa Jawa XI (with ad image) and KIK XI (with B/S grid) workspaces', () => {
+    render(<App initialGrade="11" />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Bahasa Jawa/i })[0]);
+    expect(screen.getByRole('heading', { name: /Bahasa Jawa — Kelas XI/i })).toBeInTheDocument();
+    expect(screen.getByText('20 Butir Soal')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Mulai Sesi Sekarang/i }));
+    fireEvent.click(screen.getByRole('button', { name: '11' }));
+    const adImg = screen.getByAltText(/Iklan jasa Sedhot WC/i);
+    expect(adImg).toHaveAttribute('src', './11/assets/bjawa/q11-sedhot-wc.png');
+
+    fireEvent.click(screen.getAllByRole('button', { name: /KIK/i })[0]);
+    expect(screen.getByRole('heading', { name: /KIK .* — Kelas XI/i })).toBeInTheDocument();
+    expect(screen.getByText('30 Butir Soal')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Mulai Sesi Sekarang/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Usaha, latihan, dan kemauan untuk belajar/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Periksa Jawaban/i }));
+    expect(screen.getByText('Jawaban Benar')).toBeInTheDocument();
+  });
 });

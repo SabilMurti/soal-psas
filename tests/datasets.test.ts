@@ -17,12 +17,18 @@ describe('PSAS datasets integrity', () => {
     expect(BUILTIN_DATASETS_BY_GRADE['11'].mtk.questions).toHaveLength(15);
     expect(BUILTIN_DATASETS_BY_GRADE['11'].inggris.questions).toHaveLength(20);
     expect(BUILTIN_DATASETS_BY_GRADE['11'].pkn.questions).toHaveLength(30);
+    expect(BUILTIN_DATASETS_BY_GRADE['11'].bjawa.questions).toHaveLength(20);
+    expect(BUILTIN_DATASETS_BY_GRADE['11'].kik.questions).toHaveLength(30);
   });
 
-  it('ensures every question has valid answer keys and explanations', () => {
+  it('ensures every question has valid answer keys, explanations, and images on disk', () => {
     for (const gradeMap of Object.values(BUILTIN_DATASETS_BY_GRADE)) {
       for (const dataset of Object.values(gradeMap)) {
         for (const q of dataset.questions) {
+          if (q.image) {
+            const imgPath = path.join(repoRoot, q.image.src);
+            expect(fs.existsSync(imgPath), `Missing image ${imgPath}`).toBe(true);
+          }
           expect(q.id).toBeTruthy();
           expect(q.prompt).toBeTruthy();
           expect(q.explanation).toBeTruthy();
